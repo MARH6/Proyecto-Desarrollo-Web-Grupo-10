@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>StockMate - Gestión de Categorías</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --azul-stockmate: #34b5cd; 
+            --gris-suave: #f8f9fa;
+            --borde: #eeeeee;
+        }
+        body {
+            background-color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            margin: 0;
+        }
+        /* Sidebar fiel a tu captura */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            border-right: 1px solid var(--borde);
+            padding: 25px 15px;
+            position: fixed;
+            background: #fff;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+        .logo-box {
+            background: #000;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+        .nav-link {
+            color: #555;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-link.active {
+            background-color: var(--azul-stockmate);
+            color: white !important;
+        }
+        .nav-link:hover:not(.active) {
+            background-color: var(--gris-suave);
+        }
+        /* Contenedor Principal */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 40px 60px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .search-bar-mock {
+            background: var(--gris-suave);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 20px;
+            width: 300px;
+            color: #999;
+        }
+        .table-card {
+            border: 1px solid var(--borde);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .badge-stock {
+            background-color: #e3f7f9;
+            color: #2a9ab0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-box">Sm</div>
+            <span class="fs-4 fw-bold" style="color: var(--azul-stockmate);">StockMate</span>
+        </div>
+        
+        <nav>
+            <a href="#" class="nav-link">Página de Inicio</a>
+            <a href="#" class="nav-link">Productos</a>
+            <a href="#" class="nav-link">Ventas</a>
+            <a href="#" class="nav-link active">Categorías</a>
+            <a href="#" class="nav-link">Pedidos</a>
+            <div class="mt-5 ps-3 mb-2"><small class="text-muted fw-bold">MÁS</small></div>
+            <a href="#" class="nav-link">Soporte</a>
+            <a href="#" class="nav-link">Configuración</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="header-top">
+            <div class="search-bar-mock">🔍 Buscar categoría...</div>
+            <div class="text-muted">
+                <span class="me-3">Español ▾</span>
+                <span class="fw-bold" style="color: var(--azul-stockmate);">⚙ Ayuda</span>
+            </div>
+        </div>
+
+        <h1 class="fw-bold mb-4">Categorías</h1>
+
+        <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="mb-1 fw-bold">Listado de Inventario</h5>
+                    <p class="text-muted small">Mostrando las categorías principales de la tienda.</p>
+                </div>
+                <button class="btn px-4" style="background-color: var(--azul-stockmate); color: white; border-radius: 10px; font-weight: 600;">
+                    + Nueva Categoría
+                </button>
+            </div>
+            
+            <table class="table align-middle">
+                <thead>
+                    <tr class="text-muted">
+                        <th>ID</th>
+                        <th>Categoría</th>
+                        <th>Descripción / Modelos</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#101</strong></td>
+                        <td class="fw-bold">Pantallas</td>
+                        <td>TV Samsung Crystal UHD, Monitores Curvos</td>
+                        <td><span class="badge-stock">Activo</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-light border">Ver</button>
+                            <button class="btn btn-sm btn-light border text-primary">Ed</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#102</strong></td>
+                        <td class="fw-bold">Laptops</td>
+                        <td>MacBook Air M2, HP Victus, Dell XPS 13</td>
+                        <td><span class="badge-stock">Activo</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-light border">Ver</button>
+                            <button class="btn btn-sm btn-light border text-primary">Ed</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#103</strong></td>
+                        <td class="fw-bold">Componentes</td>
+                        <td>Procesadores Ryzen, GPUs Radeon, RAM DDR5</td>
+                        <td><span class="badge-stock">Activo</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-light border">Ver</button>
+                            <button class="btn btn-sm btn-light border text-primary">Ed</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
