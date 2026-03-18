@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>StockMate - Soporte</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="logo-container">
+                <span class="logo-sm">Sm</span>
+                <span class="logo-text">StockMate</span>
+            </div>
+            
+            <nav>
+                <a th:href="@{/}">Página de inicio</a>
+                <a th:href="@{/productos}">Productos</a>
+                <a th:href="@{/ventas}">Ventas</a>
+                <a th:href="@{/categorias}">Categorías</a>
+                <a th:href="@{/soporte}" class="active">Soporte</a>
+                <a th:href="@{/configuracion}">Configuración</a>
+            </nav>
+        </div>
+
+        <div class="content-area">
+           <header class="top-header">
+    <div class="search-bar-container">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar categoría...">
+        </div>
+    </div>
+    <div class="header-options">
+        <div class="lang-selector">
+            <span>Español ▾</span>
+        </div>
+        <div class="help-section">
+            <span class="settings-icon">⚙️</span>
+            <span class="help-text">Ayuda</span>
+        </div>
+    </div>
+</header>
+
+            <main class="main-content">
+                <h1>Soporte</h1>
+
+                <div class="support-grid">
+                    <section class="support-card">
+                        <h3>Envíanos un Mensaje</h3>
+                        <p>Completa el formulario y nos pondremos en contacto contigo</p>
+                        
+                        <form th:action="@{/soporte/enviar}" method="post">
+                            <div class="input-group">
+                                <label>Nombre completo</label>
+                                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="email" name="email" placeholder="Tu email" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Asunto</label>
+                                <input type="text" name="asunto" placeholder="¿En qué podemos ayudarte?" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Mensaje</label>
+                                <textarea name="mensaje" placeholder="Describe tu consulta o problema..." rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Enviar mensaje</button>
+                        </form>
+                    </section>
+
+                    <section class="support-card info-contact">
+                        <h3>Información de Contacto</h3>
+                        <p>Otras formas de ponerte en contacto con nosotros</p>
+                        
+                        <div class="contact-item">
+                            <span class="icon">📧</span>
+                            <div>
+                                <strong>Email</strong><br>
+                                <a href="mailto:soporte@stockmate.com">soporte@stockmate.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📞</span>
+                            <div>
+                                <strong>Teléfono</strong><br>
+                                <span>+52 (55) 5555-5555</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📍</span>
+                            <div>
+                                <strong>Dirección</strong><br>
+                                <span>Av. Principal 123, San José, Costa Rica</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">🕒</span>
+                            <div>
+                                <strong>Horario de Atención</strong><br>
+                                <span>Lunes a Viernes: 9:00 AM - 6:00 PM</span><br>
+                                <span>Sábados: 10:00 AM - 2:00 PM</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

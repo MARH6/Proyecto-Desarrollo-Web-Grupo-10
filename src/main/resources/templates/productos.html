@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>StockMate - Productos</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="logo-container">
+                <span class="logo-sm">Sm</span>
+                <span class="logo-text">StockMate</span>
+            </div>
+            <nav>
+                <a th:href="@{/}">Página de inicio</a>
+                <a th:href="@{/productos}" class="active">Productos</a>
+                <a th:href="@{/ventas}">Ventas</a>
+                <a th:href="@{/categorias}">Categorías</a>
+                <a th:href="@{/soporte}">Soporte</a>
+                <a th:href="@{/configuracion}">Configuración</a>
+            </nav>
+        </div>
+
+        <div class="content-area">
+            <header class="top-header">
+                <div class="search-bar-container">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Buscar producto...">
+                    </div>
+                </div>
+                <div class="header-options">
+                    <span>Español ▾</span>
+                    <div class="help-section">
+                        <span>⚙️ Ayuda</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <h1>Productos</h1>
+                    <button class="btn-add">+ Añadir producto</button>
+                </div>
+
+                <div class="inventory-card">
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>SKU</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aspiradora Telstar</td>
+                                <td>X001</td>
+                                <td>Electrodoméstico</td>
+                                <td>₡48 000</td>
+                                <td>22</td>
+                                <td><span class="status en-stock">En stock</span></td>
+                                <td class="actions">
+                                    <button class="btn-edit">✏️</button>
+                                    <form th:action="@{/productos/eliminar/X001}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn-delete" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">🗑️</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Batidora Telstar</td>
+                                <td>X002</td>
+                                <td>Electrodoméstico</td>
+                                <td>₡18 000</td>
+                                <td>0</td>
+                                <td><span class="status sin-stock">Sin stock</span></td>
+                                <td class="actions">
+                                    <button class="btn-edit">✏️</button>
+                                    <button class="btn-delete">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
