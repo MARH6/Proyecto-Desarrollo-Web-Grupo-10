@@ -23,7 +23,24 @@ public class AdministracionController {
     public String verProductos() {
         return "productos";
     }
+    
+     // NUEVO: Ruta para ver la página de nuevo productos
+    @GetMapping("/productos/agregar")
+    public String verProductosAgregar() {
+        return "productos_agregar";
+    }
+    
+     // NUEVO: Ruta para ver la página de nuevo productos
+    @GetMapping("/productos/editar")
+    public String verProductosEditar() {
+        return "productos_editar";
+    }
 
+     // NUEVO: Ruta para ver la página de nuevo productos
+    @GetMapping("/idiomas")
+    public String verIdiomas() {
+        return "idiomas";
+    }
     // EL MÉTODO DE ELIMINAR DEBE IR AQUÍ (ADENTRO DE LA CLASE)
     @PostMapping("/productos/eliminar/{sku}")
     public String eliminarProducto(@PathVariable String sku) {
